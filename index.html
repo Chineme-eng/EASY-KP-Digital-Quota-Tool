@@ -1,1 +1,1003 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>KP Digital — Freelance Business Hub</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --cream: #faf7f2;
+    --cream2: #f2ede4;
+    --orange: #f4631e;
+    --orange-light: #fde8db;
+    --orange-dark: #c94e12;
+    --black: #1a1512;
+    --gray: #6b6560;
+    --gray-light: #e8e3db;
+    --white: #ffffff;
+    --green: #2d8a4e;
+    --green-light: #e6f4ec;
+    --yellow: #c08010;
+    --yellow-light: #fef3dc;
+    --red: #c0392b;
+    --red-light: #fdecea;
+    --shadow: 0 2px 12px rgba(26,21,18,0.08);
+    --shadow-lg: 0 8px 32px rgba(26,21,18,0.12);
+    --radius: 14px;
+    --radius-sm: 8px;
+    --font-head: 'Sora', sans-serif;
+    --font-body: 'DM Sans', sans-serif;
+  }
+  [data-theme="dark"] {
+    --cream: #1e1a16;
+    --cream2: #2a2420;
+    --black: #f0ebe3;
+    --gray: #a89f96;
+    --gray-light: #332e28;
+    --white: #2a2420;
+    --orange-light: #3a1f0f;
+    --green-light: #0f2a1a;
+    --yellow-light: #2a1f08;
+    --red-light: #2a0f0f;
+    --shadow: 0 2px 12px rgba(0,0,0,0.3);
+    --shadow-lg: 0 8px 32px rgba(0,0,0,0.4);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: var(--font-body); background: var(--cream); color: var(--black); font-size: 16px; line-height: 1.6; transition: background 0.3s, color 0.3s; }
 
+  .app { display: flex; min-height: 100vh; }
+
+  /* SIDEBAR */
+  .sidebar { width: 230px; min-height: 100vh; background: var(--white); border-right: 1.5px solid var(--gray-light); display: flex; flex-direction: column; position: fixed; top: 0; left: 0; z-index: 100; transition: background 0.3s, border-color 0.3s; }
+  .sidebar-logo { padding: 22px 18px 14px; border-bottom: 1.5px solid var(--gray-light); }
+  .sidebar-logo .brand { font-family: var(--font-head); font-weight: 800; font-size: 22px; color: var(--black); letter-spacing: -0.5px; }
+  .sidebar-logo .brand span { color: var(--orange); }
+  .sidebar-logo .tagline { font-size: 11px; color: var(--gray); margin-top: 2px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; }
+  .nav { flex: 1; padding: 14px 10px; overflow-y: auto; }
+  .nav-label { font-size: 10px; text-transform: uppercase; letter-spacing: 1px; color: var(--gray); font-weight: 700; padding: 10px 10px 4px; margin-top: 4px; }
+  .nav-item { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: var(--radius-sm); cursor: pointer; font-size: 14px; font-weight: 600; color: var(--gray); transition: all 0.18s; margin-bottom: 2px; }
+  .nav-item:hover { background: var(--orange-light); color: var(--orange); }
+  .nav-item.active { background: var(--orange); color: white; }
+  .nav-item .icon { font-size: 15px; width: 18px; text-align: center; }
+  .sidebar-footer { padding: 14px; border-top: 1.5px solid var(--gray-light); }
+  .theme-toggle { width: 100%; background: var(--gray-light); border: none; border-radius: 20px; padding: 8px 14px; cursor: pointer; font-size: 13px; font-weight: 700; color: var(--black); display: flex; align-items: center; justify-content: center; gap: 6px; transition: all 0.2s; font-family: var(--font-body); }
+  .theme-toggle:hover { background: var(--orange-light); color: var(--orange); }
+
+  /* MAIN */
+  .main { margin-left: 230px; flex: 1; padding: 32px 36px; }
+
+  /* PAGES */
+  .page { display: none; }
+  .page.active { display: block; animation: fadeIn 0.22s ease; }
+  @keyframes fadeIn { from { opacity:0; transform:translateY(6px); } to { opacity:1; transform:none; } }
+
+  /* TYPOGRAPHY */
+  .page-title { font-family: var(--font-head); font-size: 30px; font-weight: 800; color: var(--black); letter-spacing: -0.5px; margin-bottom: 6px; }
+  .page-title span { color: var(--orange); }
+  .page-subtitle { font-size: 15px; color: var(--gray); margin-bottom: 28px; }
+  h2 { font-family: var(--font-head); font-size: 20px; font-weight: 700; color: var(--black); margin-bottom: 14px; letter-spacing: -0.3px; }
+  h3 { font-family: var(--font-head); font-size: 16px; font-weight: 700; color: var(--black); margin-bottom: 8px; }
+
+  /* CARDS */
+  .card { background: var(--white); border-radius: var(--radius); padding: 22px; box-shadow: var(--shadow); border: 1.5px solid var(--gray-light); transition: all 0.2s; }
+  .card-grid { display: grid; gap: 16px; }
+  .card-grid-2 { grid-template-columns: repeat(2, 1fr); }
+  .card-grid-3 { grid-template-columns: repeat(3, 1fr); }
+
+  /* BADGES */
+  .badge { display: inline-block; padding: 3px 11px; border-radius: 20px; font-size: 12px; font-weight: 700; }
+  .badge-green { background: var(--green-light); color: var(--green); }
+  .badge-yellow { background: var(--yellow-light); color: var(--yellow); }
+  .badge-red { background: var(--red-light); color: var(--red); }
+  .badge-orange { background: var(--orange-light); color: var(--orange); }
+
+  /* STAT CARDS */
+  .stat-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 28px; }
+  .stat-card { background: var(--white); border-radius: var(--radius); padding: 18px 20px; border: 1.5px solid var(--gray-light); box-shadow: var(--shadow); }
+  .stat-card .label { font-size: 12px; color: var(--gray); font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; }
+  .stat-card .value { font-family: var(--font-head); font-size: 28px; font-weight: 800; color: var(--black); margin: 4px 0 0; }
+  .stat-card .value span { color: var(--orange); }
+
+  /* BUSINESS CARDS */
+  .biz-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .biz-card { background: var(--white); border-radius: var(--radius); padding: 22px 18px; border: 1.5px solid var(--gray-light); box-shadow: var(--shadow); cursor: pointer; transition: all 0.2s; text-align: center; }
+  .biz-card:hover { border-color: var(--orange); transform: translateY(-3px); box-shadow: var(--shadow-lg); }
+  .biz-card .biz-icon { font-size: 34px; margin-bottom: 10px; }
+  .biz-card .biz-name { font-family: var(--font-head); font-size: 15px; font-weight: 700; color: var(--black); }
+  .biz-card .biz-range { font-size: 13px; color: var(--orange); font-weight: 700; margin-top: 4px; }
+  .biz-card .biz-complexity { margin-top: 8px; }
+
+  /* TABS */
+  .tab-bar { display: flex; gap: 5px; margin-bottom: 20px; background: var(--cream2); padding: 4px; border-radius: var(--radius-sm); border: 1.5px solid var(--gray-light); }
+  .tab-btn { flex: 1; padding: 9px 10px; border: none; border-radius: 6px; background: transparent; font-family: var(--font-body); font-size: 13px; font-weight: 700; color: var(--gray); cursor: pointer; transition: all 0.18s; }
+  .tab-btn.active { background: var(--white); color: var(--orange); box-shadow: var(--shadow); }
+
+  /* BACK BTN */
+  .back-btn { display: inline-flex; align-items: center; gap: 6px; padding: 8px 16px; border-radius: var(--radius-sm); border: 1.5px solid var(--gray-light); background: var(--white); cursor: pointer; font-size: 13px; font-weight: 700; color: var(--gray); margin-bottom: 20px; transition: all 0.18s; font-family: var(--font-body); }
+  .back-btn:hover { border-color: var(--orange); color: var(--orange); }
+
+  /* BIZ DETAIL HEADER */
+  .biz-header { display: flex; align-items: center; gap: 16px; margin-bottom: 24px; }
+  .biz-header-icon { font-size: 50px; }
+  .biz-header-info h1 { font-family: var(--font-head); font-size: 26px; font-weight: 800; }
+  .biz-header-info p { color: var(--gray); font-size: 14px; margin-top: 4px; }
+
+  /* TOOL CARDS */
+  .tool-card { background: var(--white); border-radius: var(--radius-sm); padding: 14px 16px; border: 1.5px solid var(--gray-light); display: flex; align-items: flex-start; gap: 12px; margin-bottom: 10px; }
+  .tool-icon { font-size: 22px; flex-shrink: 0; }
+  .tool-name { font-weight: 700; font-size: 14px; color: var(--black); }
+  .tool-use { font-size: 13px; color: var(--gray); margin-top: 2px; }
+  .tool-cost { font-size: 12px; font-weight: 700; color: var(--green); margin-top: 4px; }
+
+  /* STEP LIST */
+  .step-list { list-style: none; }
+  .step-list li { display: flex; align-items: flex-start; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--gray-light); font-size: 14px; }
+  .step-list li:last-child { border-bottom: none; }
+  .step-num { background: var(--orange); color: white; border-radius: 50%; width: 26px; height: 26px; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; flex-shrink: 0; margin-top: 1px; }
+  .step-text strong { color: var(--black); font-weight: 700; display: block; }
+  .step-text span { display: block; color: var(--gray); font-size: 13px; margin-top: 2px; }
+
+  /* CHECKLIST */
+  .checklist { list-style: none; }
+  .checklist li { display: flex; align-items: flex-start; gap: 10px; padding: 9px 0; font-size: 14px; border-bottom: 1px solid var(--gray-light); }
+  .checklist li:last-child { border-bottom: none; }
+  .checklist input[type="checkbox"] { width: 17px; height: 17px; accent-color: var(--orange); cursor: pointer; flex-shrink: 0; margin-top: 2px; }
+  .checklist label { cursor: pointer; color: var(--black); font-size: 14px; }
+  .checklist input:checked + label { text-decoration: line-through; color: var(--gray); }
+
+  /* PRICE TABLE */
+  .price-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  .price-table th { background: var(--orange); color: white; padding: 12px 16px; text-align: left; font-family: var(--font-head); font-size: 13px; font-weight: 700; }
+  .price-table th:first-child { border-radius: 8px 0 0 0; }
+  .price-table th:last-child { border-radius: 0 8px 0 0; }
+  .price-table td { padding: 11px 16px; border-bottom: 1px solid var(--gray-light); color: var(--black); }
+  .price-table tr:last-child td { border-bottom: none; }
+  .price-table tr:hover td { background: var(--orange-light); }
+  .price-table tr:nth-child(even) td { background: var(--cream2); }
+  .price-table tr:nth-child(even):hover td { background: var(--orange-light); }
+
+  /* CALC */
+  .calc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .calc-form { display: flex; flex-direction: column; gap: 16px; }
+  .form-group { display: flex; flex-direction: column; gap: 5px; }
+  .form-group label { font-size: 13px; font-weight: 700; color: var(--black); }
+  .form-input { padding: 10px 12px; border-radius: var(--radius-sm); border: 1.5px solid var(--gray-light); background: var(--white); color: var(--black); font-family: var(--font-body); font-size: 14px; transition: border-color 0.18s; width: 100%; }
+  .form-input:focus { outline: none; border-color: var(--orange); }
+  .checkbox-group { display: flex; flex-direction: column; gap: 8px; }
+  .checkbox-item { display: flex; align-items: center; gap: 8px; font-size: 14px; cursor: pointer; }
+  .checkbox-item input { width: 16px; height: 16px; accent-color: var(--orange); }
+
+  .calc-result { background: var(--orange); border-radius: var(--radius); padding: 26px; color: white; display: flex; flex-direction: column; justify-content: center; gap: 16px; }
+  .result-label { font-size: 12px; font-weight: 700; opacity: 0.8; text-transform: uppercase; letter-spacing: 0.8px; }
+  .result-price { font-family: var(--font-head); font-size: 48px; font-weight: 800; letter-spacing: -1px; }
+  .result-time { font-size: 16px; font-weight: 600; opacity: 0.9; }
+  .result-breakdown { font-size: 13px; opacity: 0.8; line-height: 1.9; }
+
+  /* BUTTONS */
+  .btn-primary { background: var(--orange); color: white; border: none; border-radius: var(--radius-sm); padding: 11px 22px; font-family: var(--font-body); font-size: 14px; font-weight: 700; cursor: pointer; transition: all 0.18s; }
+  .btn-primary:hover { background: var(--orange-dark); }
+  .btn-outline { background: transparent; color: var(--orange); border: 2px solid var(--orange); border-radius: var(--radius-sm); padding: 10px 20px; font-family: var(--font-body); font-size: 14px; font-weight: 700; cursor: pointer; transition: all 0.18s; }
+  .btn-outline:hover { background: var(--orange); color: white; }
+
+  /* SCENARIO */
+  .scenario-options { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+  .opt-btn { padding: 7px 14px; border-radius: 20px; border: 1.5px solid var(--gray-light); background: var(--white); font-size: 13px; font-weight: 700; color: var(--gray); cursor: pointer; transition: all 0.18s; font-family: var(--font-body); }
+  .opt-btn.selected { border-color: var(--orange); background: var(--orange-light); color: var(--orange); }
+  .opt-btn:hover { border-color: var(--orange); color: var(--orange); }
+  .scenario-result { background: var(--white); border-radius: var(--radius); border: 1.5px solid var(--gray-light); padding: 22px; box-shadow: var(--shadow); }
+  .scenario-row { display: flex; justify-content: space-between; align-items: center; padding: 9px 0; border-bottom: 1px solid var(--gray-light); font-size: 14px; }
+  .scenario-row:last-child { border-bottom: none; }
+  .row-label { color: var(--gray); font-weight: 500; }
+  .row-value { font-weight: 700; color: var(--black); text-align: right; }
+  .scenario-total { background: var(--orange-light); border-radius: var(--radius-sm); padding: 14px 18px; margin-top: 12px; display: flex; justify-content: space-between; align-items: center; }
+  .total-label { font-weight: 700; color: var(--black); font-size: 15px; }
+  .total-value { font-family: var(--font-head); font-size: 26px; font-weight: 800; color: var(--orange); }
+
+  /* COPY BTN */
+  .copy-btn { padding: 5px 12px; border-radius: var(--radius-sm); border: 1.5px solid var(--gray-light); background: var(--white); font-size: 12px; font-weight: 700; color: var(--gray); cursor: pointer; transition: all 0.18s; font-family: var(--font-body); }
+  .copy-btn:hover { border-color: var(--orange); color: var(--orange); }
+  .copy-btn.copied { border-color: var(--green); color: var(--green); background: var(--green-light); }
+
+  /* BOXES */
+  .warn-box { background: var(--yellow-light); border-left: 4px solid var(--yellow); border-radius: 0 var(--radius-sm) var(--radius-sm) 0; padding: 13px 16px; font-size: 14px; margin-bottom: 12px; color: var(--black); }
+  .warn-box strong { color: var(--yellow); }
+  .info-box { background: var(--orange-light); border-left: 4px solid var(--orange); border-radius: 0 var(--radius-sm) var(--radius-sm) 0; padding: 13px 16px; font-size: 14px; margin-bottom: 12px; color: var(--black); }
+  .script-box { background: var(--cream2); border-radius: var(--radius-sm); padding: 16px 16px 16px 16px; font-size: 14px; line-height: 1.8; color: var(--black); border: 1.5px solid var(--gray-light); position: relative; }
+  .script-box .copy-btn { position: absolute; top: 10px; right: 10px; }
+
+  /* INVOICE */
+  .invoice-box { background: var(--white); border-radius: var(--radius); border: 1.5px solid var(--gray-light); padding: 30px; box-shadow: var(--shadow); }
+  .invoice-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 24px; padding-bottom: 20px; border-bottom: 1.5px solid var(--gray-light); }
+  .invoice-title { font-family: var(--font-head); font-size: 30px; font-weight: 800; color: var(--orange); }
+  .invoice-meta { text-align: right; font-size: 13px; color: var(--gray); line-height: 2; }
+  .invoice-row { display: flex; justify-content: space-between; padding: 9px 0; border-bottom: 1px solid var(--gray-light); font-size: 14px; }
+  .invoice-row:last-child { border-bottom: none; }
+  .invoice-total-row { display: flex; justify-content: space-between; margin-top: 14px; padding: 14px 18px; background: var(--orange); border-radius: var(--radius-sm); color: white; font-family: var(--font-head); font-weight: 800; font-size: 18px; }
+
+  /* TIMELINE */
+  .timeline { position: relative; padding-left: 28px; }
+  .timeline::before { content: ''; position: absolute; left: 9px; top: 0; bottom: 0; width: 2px; background: var(--gray-light); }
+  .timeline-item { position: relative; margin-bottom: 22px; }
+  .timeline-item::before { content: ''; position: absolute; left: -23px; top: 5px; width: 12px; height: 12px; border-radius: 50%; background: var(--orange); border: 2px solid var(--white); box-shadow: 0 0 0 2px var(--orange); }
+  .timeline-day { font-size: 12px; font-weight: 700; color: var(--orange); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 3px; }
+  .timeline-title { font-weight: 700; font-size: 15px; color: var(--black); }
+  .timeline-desc { font-size: 13px; color: var(--gray); margin-top: 3px; }
+
+  /* ROI */
+  .roi-result { background: var(--green-light); border-radius: var(--radius); padding: 22px; margin-top: 16px; border: 1.5px solid var(--green); }
+  .roi-main { font-family: var(--font-head); font-size: 34px; font-weight: 800; color: var(--green); }
+  .roi-label { font-size: 12px; color: var(--gray); font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 4px; }
+
+  .section { margin-bottom: 28px; }
+
+  @media print {
+    .sidebar, .back-btn, .btn-primary, .btn-outline, .copy-btn, .tab-bar, .theme-toggle { display: none !important; }
+    .main { margin-left: 0; padding: 16px; }
+    .page { display: block !important; }
+  }
+</style>
+</head>
+<body>
+<div class="app">
+
+<!-- SIDEBAR -->
+<nav class="sidebar">
+  <div class="sidebar-logo">
+    <div class="brand">KP <span>Digital</span></div>
+    <div class="tagline">Freelance Hub · 2026</div>
+  </div>
+  <div class="nav">
+    <div class="nav-label">Main</div>
+    <div class="nav-item active" onclick="nav('home')"><span class="icon">🏠</span> Dashboard</div>
+    <div class="nav-item" onclick="nav('businesses')"><span class="icon">🏢</span> Business Types</div>
+    <div class="nav-label">Tools</div>
+    <div class="nav-item" onclick="nav('pricing-calc')"><span class="icon">🧮</span> Pricing Calculator</div>
+    <div class="nav-item" onclick="nav('scenario')"><span class="icon">⚡</span> Scenario Builder</div>
+    <div class="nav-item" onclick="nav('invoice')"><span class="icon">📄</span> Invoice Generator</div>
+    <div class="nav-item" onclick="nav('roi')"><span class="icon">📈</span> ROI Calculator</div>
+    <div class="nav-label">Reference</div>
+    <div class="nav-item" onclick="nav('workflow')"><span class="icon">🔄</span> Workflow Guide</div>
+    <div class="nav-item" onclick="nav('scripts')"><span class="icon">💬</span> Sales Scripts</div>
+    <div class="nav-item" onclick="nav('onboarding')"><span class="icon">✅</span> Onboarding</div>
+    <div class="nav-item" onclick="nav('tools-master')"><span class="icon">🛠️</span> All Tools</div>
+    <div class="nav-item" onclick="nav('profit')"><span class="icon">💰</span> Profit Tracker</div>
+  </div>
+  <div class="sidebar-footer">
+    <button class="theme-toggle" onclick="toggleTheme()">🌙 Dark Mode</button>
+  </div>
+</nav>
+
+<!-- MAIN -->
+<main class="main">
+
+<!-- DASHBOARD -->
+<div id="page-home" class="page active">
+  <div class="page-title">Good to see you, <span>KP</span> 👋</div>
+  <div class="page-subtitle">Your complete freelance web business guide — all in one place.</div>
+  <div class="stat-grid">
+    <div class="stat-card"><div class="label">Starter</div><div class="value"><span>$</span>300</div></div>
+    <div class="stat-card"><div class="label">Standard</div><div class="value"><span>$</span>600</div></div>
+    <div class="stat-card"><div class="label">Premium</div><div class="value"><span>$</span>1,000</div></div>
+    <div class="stat-card"><div class="label">Retainer/mo</div><div class="value"><span>$</span>150</div></div>
+  </div>
+  <h2>Click a Business Type to See Everything</h2>
+  <div class="biz-grid" id="biz-grid-home"></div>
+  <div style="margin-top:30px;"><h2>Quick Tools</h2>
+    <div class="card-grid card-grid-3" style="margin-top:12px;">
+      <div class="card" style="cursor:pointer;" onclick="nav('pricing-calc')"><div style="font-size:28px;margin-bottom:10px;">🧮</div><h3>Pricing Calculator</h3><p style="font-size:14px;color:var(--gray)">Pick features → instant quote + time estimate.</p></div>
+      <div class="card" style="cursor:pointer;" onclick="nav('scenario')"><div style="font-size:28px;margin-bottom:10px;">⚡</div><h3>Scenario Builder</h3><p style="font-size:14px;color:var(--gray)">Build any client scenario and see the full price breakdown.</p></div>
+      <div class="card" style="cursor:pointer;" onclick="nav('invoice')"><div style="font-size:28px;margin-bottom:10px;">📄</div><h3>Invoice Generator</h3><p style="font-size:14px;color:var(--gray)">Fill in client info → print or share a clean invoice.</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- BUSINESSES LIST -->
+<div id="page-businesses" class="page">
+  <div class="page-title">Business <span>Types</span></div>
+  <div class="page-subtitle">Click any card to open the full breakdown — tools, pricing, scripts, and more.</div>
+  <div class="biz-grid" id="biz-grid-main"></div>
+</div>
+
+<!-- BUSINESS DETAIL -->
+<div id="page-biz-detail" class="page">
+  <button class="back-btn" onclick="nav('businesses')">← Back to Business Types</button>
+  <div id="biz-detail-content"></div>
+</div>
+
+<!-- PRICING CALCULATOR -->
+<div id="page-pricing-calc" class="page">
+  <div class="page-title">Pricing <span>Calculator</span></div>
+  <div class="page-subtitle">Select features below — your quote updates instantly.</div>
+  <div class="calc-grid">
+    <div class="card">
+      <div class="calc-form">
+        <div class="form-group">
+          <label>Base Package</label>
+          <select id="calc-package" class="form-input" onchange="calcUpdate()">
+            <option value="300">Starter — $300 (3–5 pages, basic design)</option>
+            <option value="600">Standard — $600 (5–8 pages + contact form)</option>
+            <option value="1000">Premium — $1,000 (full custom, 8+ pages)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Add-On Features</label>
+          <div class="checkbox-group">
+            <label class="checkbox-item"><input type="checkbox" value="75" onchange="calcUpdate()"> Online Booking System (+$75)</label>
+            <label class="checkbox-item"><input type="checkbox" value="100" onchange="calcUpdate()"> E-commerce / Online Store (+$100)</label>
+            <label class="checkbox-item"><input type="checkbox" value="50" onchange="calcUpdate()"> Google Maps Integration (+$50)</label>
+            <label class="checkbox-item"><input type="checkbox" value="50" onchange="calcUpdate()"> Photo Gallery (+$50)</label>
+            <label class="checkbox-item"><input type="checkbox" value="80" onchange="calcUpdate()"> Blog / News Section (+$80)</label>
+            <label class="checkbox-item"><input type="checkbox" value="60" onchange="calcUpdate()"> FAQ Section (+$60)</label>
+            <label class="checkbox-item"><input type="checkbox" value="120" onchange="calcUpdate()"> Live Chat Widget (+$120)</label>
+            <label class="checkbox-item"><input type="checkbox" value="40" onchange="calcUpdate()"> Social Media Feed (+$40)</label>
+            <label class="checkbox-item"><input type="checkbox" value="150" onchange="calcUpdate()"> SEO Setup (+$150)</label>
+            <label class="checkbox-item"><input type="checkbox" value="200" onchange="calcUpdate()"> Logo Design (+$200)</label>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Timeline</label>
+          <select id="calc-timeline" class="form-input" onchange="calcUpdate()">
+            <option value="1">Standard (1–2 weeks) — no rush fee</option>
+            <option value="1.3">Fast (under 1 week) — +30% rush fee</option>
+            <option value="1.5">Same week (3–4 days) — +50% rush fee</option>
+          </select>
+        </div>
+      </div>
+    </div>
+    <div class="calc-result">
+      <div>
+        <div class="result-label">Estimated Quote</div>
+        <div class="result-price" id="calc-price">$300</div>
+        <div class="result-time" id="calc-time">⏱ ~4–6 hours</div>
+      </div>
+      <div class="result-breakdown" id="calc-breakdown">Base: $300<br>Add-ons: $0<br>Rush fee: None</div>
+      <button class="btn-outline" style="border-color:white;color:white;" onclick="copyQuote()">📋 Copy Quote</button>
+    </div>
+  </div>
+
+  <div class="section" style="margin-top:28px;">
+    <h2>Time & Price by Feature</h2>
+    <div class="card" style="overflow-x:auto;">
+      <table class="price-table">
+        <thead><tr><th>Feature</th><th>Time Estimate</th><th>Difficulty</th><th>Price Range</th></tr></thead>
+        <tbody>
+          <tr><td>Basic 5-page site</td><td>4–8 hrs</td><td><span class="badge badge-green">Easy</span></td><td>$300–$500</td></tr>
+          <tr><td>Contact / Lead form</td><td>1–2 hrs</td><td><span class="badge badge-green">Easy</span></td><td>Included / +$30</td></tr>
+          <tr><td>Online booking</td><td>2–4 hrs</td><td><span class="badge badge-yellow">Medium</span></td><td>+$75</td></tr>
+          <tr><td>Photo gallery</td><td>1–2 hrs</td><td><span class="badge badge-green">Easy</span></td><td>+$50</td></tr>
+          <tr><td>Google Maps embed</td><td>30 min</td><td><span class="badge badge-green">Easy</span></td><td>+$50</td></tr>
+          <tr><td>Blog section</td><td>2–3 hrs</td><td><span class="badge badge-yellow">Medium</span></td><td>+$80</td></tr>
+          <tr><td>E-commerce store</td><td>6–12 hrs</td><td><span class="badge badge-red">Complex</span></td><td>+$100–$300</td></tr>
+          <tr><td>SEO setup</td><td>3–5 hrs</td><td><span class="badge badge-yellow">Medium</span></td><td>+$150</td></tr>
+          <tr><td>Logo design (Canva)</td><td>1–3 hrs</td><td><span class="badge badge-green">Easy</span></td><td>+$200</td></tr>
+          <tr><td>Mobile optimization</td><td>1–2 hrs</td><td><span class="badge badge-green">Easy</span></td><td>Included</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- SCENARIO BUILDER -->
+<div id="page-scenario" class="page">
+  <div class="page-title">Scenario <span>Builder</span></div>
+  <div class="page-subtitle">Build any client request step by step — see what to charge and how long it takes.</div>
+  <div class="card-grid card-grid-2">
+    <div class="card">
+      <h3 style="margin-bottom:12px;">Step 1 — Business Type</h3>
+      <div class="scenario-options">
+        <button class="opt-btn" onclick="scSelect('biz',this,'HVAC',0)">🔧 HVAC</button>
+        <button class="opt-btn" onclick="scSelect('biz',this,'Hair Salon',0)">💇 Hair Salon</button>
+        <button class="opt-btn" onclick="scSelect('biz',this,'Barber Shop',50)">✂️ Barber</button>
+        <button class="opt-btn" onclick="scSelect('biz',this,'Cleaning',0)">🧹 Cleaning</button>
+        <button class="opt-btn" onclick="scSelect('biz',this,'Mechanic',0)">🚗 Mechanic</button>
+        <button class="opt-btn" onclick="scSelect('biz',this,'Restaurant',100)">🍽️ Restaurant</button>
+        <button class="opt-btn" onclick="scSelect('biz',this,'Nail Salon',0)">💅 Nail Salon</button>
+        <button class="opt-btn" onclick="scSelect('biz',this,'Landscaping',0)">🌿 Landscaping</button>
+        <button class="opt-btn" onclick="scSelect('biz',this,'Trainer',0)">💪 Trainer</button>
+      </div>
+      <h3 style="margin:14px 0 10px;">Step 2 — Package</h3>
+      <div class="scenario-options">
+        <button class="opt-btn" onclick="scSelect('pkg',this,'Starter',300)">Starter $300</button>
+        <button class="opt-btn" onclick="scSelect('pkg',this,'Standard',600)">Standard $600</button>
+        <button class="opt-btn" onclick="scSelect('pkg',this,'Premium',1000)">Premium $1,000</button>
+      </div>
+      <h3 style="margin:14px 0 10px;">Step 3 — Extras</h3>
+      <div class="scenario-options">
+        <button class="opt-btn" onclick="scToggle(this,'Booking',75)">📅 Booking +$75</button>
+        <button class="opt-btn" onclick="scToggle(this,'E-Commerce',100)">🛒 E-Commerce +$100</button>
+        <button class="opt-btn" onclick="scToggle(this,'Gallery',50)">🖼️ Gallery +$50</button>
+        <button class="opt-btn" onclick="scToggle(this,'SEO',150)">🔍 SEO +$150</button>
+        <button class="opt-btn" onclick="scToggle(this,'Logo',200)">🎨 Logo +$200</button>
+        <button class="opt-btn" onclick="scToggle(this,'Blog',80)">📝 Blog +$80</button>
+        <button class="opt-btn" onclick="scToggle(this,'Live Chat',120)">💬 Chat +$120</button>
+      </div>
+      <h3 style="margin:14px 0 10px;">Step 4 — Timeline</h3>
+      <div class="scenario-options">
+        <button class="opt-btn" onclick="scSelectTime(this,'Standard (1–2 wks)',1.0)">Standard</button>
+        <button class="opt-btn" onclick="scSelectTime(this,'Rush +30%',1.3)">Rush +30%</button>
+        <button class="opt-btn" onclick="scSelectTime(this,'Same Week +50%',1.5)">Same Week +50%</button>
+      </div>
+      <div style="margin-top:16px;display:flex;gap:10px;">
+        <button class="btn-primary" onclick="buildScenario()">⚡ Build Scenario</button>
+        <button class="btn-outline" onclick="resetScenario()">Reset</button>
+      </div>
+    </div>
+    <div>
+      <div class="scenario-result" id="scenario-result">
+        <div style="text-align:center;padding:40px 0;color:var(--gray);">
+          <div style="font-size:36px;margin-bottom:10px;">⚡</div>
+          <div style="font-weight:700;font-size:15px;">Select options on the left<br>then click Build Scenario</div>
+        </div>
+      </div>
+      <div style="margin-top:14px;">
+        <div class="warn-box"><strong>⚠️ Scope Creep:</strong> Anything outside the agreed scope bills at <strong>$75/hr</strong>. Always get it in writing.</div>
+        <div class="info-box"><strong>💡 Tip:</strong> Starter clients often upgrade after seeing results. Plant the seed early.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section" style="margin-top:28px;">
+    <h2>Example Scenarios</h2>
+    <div class="card-grid card-grid-3">
+      <div class="card"><span class="badge badge-green" style="margin-bottom:10px;">Easy Win</span><h3>Local HVAC — Starter</h3><p style="font-size:13px;color:var(--gray);margin-bottom:12px;">5 pages, contact form, Google Maps, phone CTA. Client wants simple and fast.</p><div style="font-size:20px;font-weight:800;color:var(--orange);font-family:var(--font-head);">$350</div><div style="font-size:13px;color:var(--gray);margin-top:4px;">~5–7 hrs · 1 week</div></div>
+      <div class="card"><span class="badge badge-yellow" style="margin-bottom:10px;">Medium Job</span><h3>Hair Salon — Standard + Booking</h3><p style="font-size:13px;color:var(--gray);margin-bottom:12px;">Gallery, pricing page, Calendly booking, Instagram feed embed.</p><div style="font-size:20px;font-weight:800;color:var(--orange);font-family:var(--font-head);">$675</div><div style="font-size:13px;color:var(--gray);margin-top:4px;">~9–12 hrs · 10 days</div></div>
+      <div class="card"><span class="badge badge-red" style="margin-bottom:10px;">Big Job</span><h3>Restaurant — Premium + Store</h3><p style="font-size:13px;color:var(--gray);margin-bottom:12px;">Full menu, online ordering, reservations, SEO, Google Business, logo.</p><div style="font-size:20px;font-weight:800;color:var(--orange);font-family:var(--font-head);">$1,450</div><div style="font-size:13px;color:var(--gray);margin-top:4px;">~18–25 hrs · 2 weeks</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- INVOICE GENERATOR -->
+<div id="page-invoice" class="page">
+  <div class="page-title">Invoice <span>Generator</span></div>
+  <div class="page-subtitle">Fill in the details below. The invoice at the bottom updates live — then print or screenshot it.</div>
+  <div class="card-grid card-grid-2" style="margin-bottom:24px;">
+    <div class="card">
+      <h3 style="margin-bottom:14px;">Client Details</h3>
+      <div class="calc-form">
+        <div class="form-group"><label>Client Name / Business</label><input type="text" id="inv-client" class="form-input" placeholder="e.g. Mike's HVAC Services" oninput="buildInvoice()"></div>
+        <div class="form-group"><label>Client Email</label><input type="text" id="inv-email" class="form-input" placeholder="client@email.com" oninput="buildInvoice()"></div>
+        <div class="form-group"><label>Invoice Date</label><input type="text" id="inv-date" class="form-input" oninput="buildInvoice()"></div>
+        <div class="form-group"><label>Due Date</label><input type="text" id="inv-due" class="form-input" oninput="buildInvoice()"></div>
+      </div>
+    </div>
+    <div class="card">
+      <h3 style="margin-bottom:14px;">Line Items</h3>
+      <div id="inv-items">
+        <div class="form-group" style="margin-bottom:10px;display:grid;grid-template-columns:1fr 90px;gap:8px;align-items:end;"><div><label>Description</label><input type="text" class="inv-desc form-input" placeholder="Starter Website Package" oninput="buildInvoice()"></div><div><label>$ Amount</label><input type="number" class="inv-amt form-input" placeholder="300" oninput="buildInvoice()"></div></div>
+        <div class="form-group" style="margin-bottom:10px;display:grid;grid-template-columns:1fr 90px;gap:8px;align-items:end;"><div><label>Description</label><input type="text" class="inv-desc form-input" placeholder="Booking Integration" oninput="buildInvoice()"></div><div><label>$ Amount</label><input type="number" class="inv-amt form-input" placeholder="75" oninput="buildInvoice()"></div></div>
+        <div class="form-group" style="margin-bottom:10px;display:grid;grid-template-columns:1fr 90px;gap:8px;align-items:end;"><div><label>Description</label><input type="text" class="inv-desc form-input" placeholder="Optional add-on" oninput="buildInvoice()"></div><div><label>$ Amount</label><input type="number" class="inv-amt form-input" placeholder="0" oninput="buildInvoice()"></div></div>
+      </div>
+      <button class="btn-outline" style="font-size:13px;padding:8px 14px;margin-top:6px;" onclick="addInvItem()">+ Add Line</button>
+    </div>
+  </div>
+  <div class="invoice-box" id="live-invoice">
+    <div class="invoice-header">
+      <div>
+        <div class="invoice-title">INVOICE</div>
+        <div style="font-family:var(--font-head);font-weight:800;font-size:19px;color:var(--black);margin-top:4px;">KP Digital</div>
+        <div style="font-size:13px;color:var(--gray);">kpdigital@email.com</div>
+      </div>
+      <div class="invoice-meta">
+        <div><strong>Billed to:</strong> <span id="inv-display-client">—</span></div>
+        <div><strong>Email:</strong> <span id="inv-display-email">—</span></div>
+        <div style="margin-top:6px;"><strong>Date:</strong> <span id="inv-display-date">—</span></div>
+        <div><strong>Due:</strong> <span id="inv-display-due">—</span></div>
+      </div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr auto;font-weight:700;font-size:12px;color:var(--gray);text-transform:uppercase;letter-spacing:0.5px;padding:0 0 8px;border-bottom:1.5px solid var(--gray-light);margin-bottom:4px;"><span>Description</span><span>Amount</span></div>
+    <div id="inv-display-rows"></div>
+    <div class="invoice-total-row"><span>Total Due</span><span id="inv-display-total">$0.00</span></div>
+    <div style="margin-top:18px;font-size:13px;color:var(--gray);">Payment due within 14 days. Thank you! · KP Digital 2026</div>
+  </div>
+  <div style="margin-top:16px;"><button class="btn-primary" onclick="window.print()">🖨️ Print Invoice</button></div>
+</div>
+
+<!-- ROI CALCULATOR -->
+<div id="page-roi" class="page">
+  <div class="page-title">ROI <span>Calculator</span></div>
+  <div class="page-subtitle">Show clients what a website is actually worth to their business — use this on calls.</div>
+  <div class="card-grid card-grid-2">
+    <div class="card">
+      <h3 style="margin-bottom:14px;">Client's Numbers</h3>
+      <div class="calc-form">
+        <div class="form-group"><label>Average value per new customer ($)</label><input type="number" id="roi-val" class="form-input" value="200" oninput="calcROI()"></div>
+        <div class="form-group"><label>New customers/month from site (estimate)</label><input type="number" id="roi-cust" class="form-input" value="3" oninput="calcROI()"></div>
+        <div class="form-group"><label>Website cost ($)</label><input type="number" id="roi-cost" class="form-input" value="600" oninput="calcROI()"></div>
+      </div>
+    </div>
+    <div class="card">
+      <h3 style="margin-bottom:14px;">Results</h3>
+      <div class="roi-result">
+        <div><div class="roi-label">Monthly revenue from site</div><div class="roi-main" id="roi-monthly">$600</div></div>
+        <div style="height:1px;background:var(--green);opacity:0.3;margin:12px 0;"></div>
+        <div><div class="roi-label">Payback period</div><div class="roi-main" id="roi-payback">1 month</div></div>
+        <div style="height:1px;background:var(--green);opacity:0.3;margin:12px 0;"></div>
+        <div><div class="roi-label">12-month net return</div><div class="roi-main" id="roi-annual">$6,600</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="section" style="margin-top:24px;">
+    <h2>Pitch Script Using These Numbers</h2>
+    <div class="script-box">
+      <button class="copy-btn" onclick="copyText(this,'roi-pitch')">Copy</button>
+      <div id="roi-pitch">"Think about it this way — your average customer is worth $<span id="roi-val-out">200</span> to you. If your website brings in just <span id="roi-cust-out">3</span> new customers a month, that's $<span id="roi-monthly-out">600</span>/month in new revenue. Your site pays for itself in <span id="roi-pb-out">1 month</span>. After that, every customer it brings in is pure profit."</div>
+    </div>
+  </div>
+</div>
+
+<!-- WORKFLOW GUIDE -->
+<div id="page-workflow" class="page">
+  <div class="page-title">Workflow <span>Guide</span></div>
+  <div class="page-subtitle">How to build and deliver a website from start to finish, for $0 or nearly free.</div>
+  <div class="tab-bar">
+    <button class="tab-btn active" onclick="switchTab('wf','overview',this)">Process</button>
+    <button class="tab-btn" onclick="switchTab('wf','toolsflow',this)">How Tools Connect</button>
+    <button class="tab-btn" onclick="switchTab('wf','timeline',this)">Timeline</button>
+    <button class="tab-btn" onclick="switchTab('wf','handoff',this)">Client Handoff</button>
+  </div>
+  <div id="wf-overview">
+    <div class="card"><ul class="step-list">
+      <li><div class="step-num">1</div><div class="step-text"><strong>Discovery Call</strong><span>Ask what they do, who their customers are, what pages they need, and what colors/sites they like.</span></div></li>
+      <li><div class="step-num">2</div><div class="step-text"><strong>Gather Assets</strong><span>Collect their logo, photos, text content, address, hours, social links. Use Canva if they need a logo.</span></div></li>
+      <li><div class="step-num">3</div><div class="step-text"><strong>Choose Platform</strong><span>Webflow (best quality, free tier), GitHub Pages (free, code-based), Framer (great design), or WordPress (client wants control).</span></div></li>
+      <li><div class="step-num">4</div><div class="step-text"><strong>Design Mockup in Canva</strong><span>Before building anything — show the client a rough layout mockup in Canva. Get approval. Saves huge revision time.</span></div></li>
+      <li><div class="step-num">5</div><div class="step-text"><strong>Build the Site</strong><span>Build it in your chosen platform. Use Claude/ChatGPT to write copy. Embed extras (Calendly, Formspree, Maps).</span></div></li>
+      <li><div class="step-num">6</div><div class="step-text"><strong>Test Everything</strong><span>Check on mobile, tablet, desktop. Test all forms and links. Fix any issues before sending to client.</span></div></li>
+      <li><div class="step-num">7</div><div class="step-text"><strong>Client Review</strong><span>Send a preview link. Do up to 2 rounds of revisions. Extra changes = $75/hr.</span></div></li>
+      <li><div class="step-num">8</div><div class="step-text"><strong>Launch & Handoff</strong><span>Connect custom domain (~$12/yr via Namecheap). Record a Loom walkthrough. Send handoff doc. Collect final payment.</span></div></li>
+    </ul></div>
+  </div>
+  <div id="wf-toolsflow" style="display:none;">
+    <h3 style="margin-bottom:14px;">How the Tools Work Together</h3>
+    <div class="tool-card"><div class="tool-icon">🎨</div><div><div class="tool-name">Canva</div><div class="tool-use">Design logos, page mockups, social graphics, and client proposals before you build anything.</div><div class="tool-cost">💚 Free (Pro optional at $15/mo)</div></div></div>
+    <div class="tool-card"><div class="tool-icon">🌐</div><div><div class="tool-name">Webflow</div><div class="tool-use">Build the full website visually. Free tier hosts on .webflow.io — client connects their own domain when ready.</div><div class="tool-cost">💚 Free tier · Paid from $14/mo (client pays this)</div></div></div>
+    <div class="tool-card"><div class="tool-icon">🐙</div><div><div class="tool-name">GitHub + GitHub Pages</div><div class="tool-use">Free hosting for hand-coded HTML/CSS/JS sites. Great for clients who want cheap long-term hosting.</div><div class="tool-cost">💚 100% Free forever</div></div></div>
+    <div class="tool-card"><div class="tool-icon">📅</div><div><div class="tool-name">Calendly</div><div class="tool-use">Embed a free booking widget into any site. Client connects their Google Calendar. Works in Webflow, HTML, or WordPress.</div><div class="tool-cost">💚 Free tier</div></div></div>
+    <div class="tool-card"><div class="tool-icon">📬</div><div><div class="tool-name">Formspree</div><div class="tool-use">Turn any HTML contact form into a working email form. No backend or code needed — just paste their snippet.</div><div class="tool-cost">💚 Free up to 50 submissions/mo</div></div></div>
+    <div class="tool-card"><div class="tool-icon">💬</div><div><div class="tool-name">Tawk.to</div><div class="tool-use">Free live chat widget. Copy/paste a script tag into the site. Client manages chats from their phone app.</div><div class="tool-cost">💚 100% Free</div></div></div>
+    <div class="tool-card"><div class="tool-icon">🤖</div><div><div class="tool-name">Claude / ChatGPT</div><div class="tool-use">Write website copy (About, Services, FAQs), generate code snippets, debug errors, write client emails.</div><div class="tool-cost">💛 Free tiers available on both</div></div></div>
+    <div class="tool-card"><div class="tool-icon">🎬</div><div><div class="tool-name">Loom</div><div class="tool-use">Record a short screen walkthrough video for the client so they know how to manage their site after you deliver it.</div><div class="tool-cost">💚 Free tier</div></div></div>
+  </div>
+  <div id="wf-timeline" style="display:none;">
+    <div class="card"><div class="timeline">
+      <div class="timeline-item"><div class="timeline-day">Day 1</div><div class="timeline-title">Discovery & Onboarding</div><div class="timeline-desc">Call with client. Fill onboarding checklist. Collect logo, photos, content, colors. Get 50% deposit.</div></div>
+      <div class="timeline-item"><div class="timeline-day">Day 2–3</div><div class="timeline-title">Design Mockup</div><div class="timeline-desc">Build a rough page layout in Canva. Send it to the client for approval before you start building.</div></div>
+      <div class="timeline-item"><div class="timeline-day">Day 3–7</div><div class="timeline-title">Build the Website</div><div class="timeline-desc">Build all pages in Webflow or code it in GitHub. Write copy with Claude/ChatGPT. Embed all extras.</div></div>
+      <div class="timeline-item"><div class="timeline-day">Day 8</div><div class="timeline-title">Internal Testing</div><div class="timeline-desc">Test on mobile + desktop. Check all forms, links, and buttons. Fix anything before client sees it.</div></div>
+      <div class="timeline-item"><div class="timeline-day">Day 9–10</div><div class="timeline-title">Client Review</div><div class="timeline-desc">Send preview link. Collect feedback. Do revision rounds (max 2 included). Get written approval.</div></div>
+      <div class="timeline-item"><div class="timeline-day">Day 11–14</div><div class="timeline-title">Launch & Handoff</div><div class="timeline-desc">Connect custom domain. Record Loom video. Send handoff doc. Collect final payment. Offer retainer.</div></div>
+    </div></div>
+  </div>
+  <div id="wf-handoff" style="display:none;">
+    <h3 style="margin-bottom:14px;">Handoff Checklist — Check Off as You Go</h3>
+    <div class="card"><ul class="checklist">
+      <li><input type="checkbox" id="h1"><label for="h1"> Site is live on the client's custom domain</label></li>
+      <li><input type="checkbox" id="h2"><label for="h2"> All contact forms tested and receiving emails</label></li>
+      <li><input type="checkbox" id="h3"><label for="h3"> Mobile and desktop both look correct</label></li>
+      <li><input type="checkbox" id="h4"><label for="h4"> Client login credentials sent securely</label></li>
+      <li><input type="checkbox" id="h5"><label for="h5"> Loom walkthrough video recorded and sent</label></li>
+      <li><input type="checkbox" id="h6"><label for="h6"> Google Business profile linked (if applicable)</label></li>
+      <li><input type="checkbox" id="h7"><label for="h7"> Booking system connected to client's calendar</label></li>
+      <li><input type="checkbox" id="h8"><label for="h8"> Final payment collected</label></li>
+      <li><input type="checkbox" id="h9"><label for="h9"> Monthly retainer upsell offered ($150/mo)</label></li>
+      <li><input type="checkbox" id="h10"><label for="h10"> Asked for a Google review or testimonial</label></li>
+    </ul></div>
+  </div>
+</div>
+
+<!-- SALES SCRIPTS -->
+<div id="page-scripts" class="page">
+  <div class="page-title">Sales <span>Scripts</span></div>
+  <div class="page-subtitle">What to say — copy, adapt, and use these for texts, DMs, and calls.</div>
+  <div class="tab-bar">
+    <button class="tab-btn active" onclick="switchTab('sc','cold',this)">Cold Outreach</button>
+    <button class="tab-btn" onclick="switchTab('sc','objections',this)">Objections</button>
+    <button class="tab-btn" onclick="switchTab('sc','followup',this)">Follow-Up</button>
+    <button class="tab-btn" onclick="switchTab('sc','close',this)">Closing</button>
+  </div>
+  <div id="sc-cold">
+    <h3 style="margin-bottom:10px;">DM / Text — Generic Opener</h3>
+    <div class="script-box" style="margin-bottom:14px;"><button class="copy-btn" onclick="copyText(this,'s1')">Copy</button><div id="s1">Hey [Name], I noticed [Business Name] doesn't have a website yet — I help local businesses like yours get online fast. I build clean, professional sites starting at $300. Would love to show you what I can do. Interested?</div></div>
+    <h3 style="margin-bottom:10px;">Instagram / Facebook — Salons & Barbers</h3>
+    <div class="script-box" style="margin-bottom:14px;"><button class="copy-btn" onclick="copyText(this,'s2')">Copy</button><div id="s2">Love what you do at [Business Name]! Quick question — do you have a website where people can book appointments? I build sites for local salons starting at $300 and can have it ready in about a week. Happy to send over some examples 🙂</div></div>
+    <h3 style="margin-bottom:10px;">In-Person / Phone</h3>
+    <div class="script-box"><button class="copy-btn" onclick="copyText(this,'s3')">Copy</button><div id="s3">Hey, I'm KP — I do freelance web design for small businesses in the area. I help businesses get a professional website up fast, starting at just $300. Most clients start getting calls from it within the first month. Do you have a website right now?</div></div>
+  </div>
+  <div id="sc-objections" style="display:none;">
+    <div class="warn-box"><strong>"I can just use Wix or Squarespace for free."</strong></div>
+    <div class="script-box" style="margin-bottom:18px;"><button class="copy-btn" onclick="copyText(this,'o1')">Copy</button><div id="o1">You totally can — and for some people that works great. But most business owners are busy running their business, not learning a website builder. I take that completely off your plate. You get a professional site, zero hassle, and someone to call when something needs changing. That's what you're paying for.</div></div>
+    <div class="warn-box"><strong>"It's too expensive right now."</strong></div>
+    <div class="script-box" style="margin-bottom:18px;"><button class="copy-btn" onclick="copyText(this,'o2')">Copy</button><div id="o2">I get that — and honestly that's exactly why this makes sense. If your site brings in even one or two new customers a month, it pays for itself almost immediately. Most clients make back the cost within 30 days. I also split it — half upfront, half when it's done.</div></div>
+    <div class="warn-box"><strong>"I already have someone working on it."</strong></div>
+    <div class="script-box"><button class="copy-btn" onclick="copyText(this,'o3')">Copy</button><div id="o3">No problem at all! If it ever doesn't work out or you want a second opinion, keep my info. I turn projects around fast and I'm always upfront about pricing. No pressure at all.</div></div>
+  </div>
+  <div id="sc-followup" style="display:none;">
+    <h3 style="margin-bottom:10px;">Follow-Up — 3 Days After First Message</h3>
+    <div class="script-box" style="margin-bottom:14px;"><button class="copy-btn" onclick="copyText(this,'f1')">Copy</button><div id="f1">Hey [Name], just checking in — did you get a chance to see my message? No pressure at all, just wanted to make sure it didn't get lost. Happy to send some examples of sites I've built if that helps!</div></div>
+    <h3 style="margin-bottom:10px;">Follow-Up — 1 Week Later (Final)</h3>
+    <div class="script-box"><button class="copy-btn" onclick="copyText(this,'f2')">Copy</button><div id="f2">Last message from me — I know you're busy! If a website ever becomes a priority, I'm here. I typically book 1–2 weeks out so reach out whenever you're ready. Wishing you a great week!</div></div>
+  </div>
+  <div id="sc-close" style="display:none;">
+    <h3 style="margin-bottom:10px;">Closing the Deal</h3>
+    <div class="script-box" style="margin-bottom:14px;"><button class="copy-btn" onclick="copyText(this,'cl1')">Copy</button><div id="cl1">Awesome! So the total is $[amount]. I ask for 50% upfront ($[half]) to reserve your spot and get started, then the rest when the site is live. I accept Venmo, Cash App, Zelle, or PayPal. Want to lock it in?</div></div>
+    <h3 style="margin-bottom:10px;">After They Pay</h3>
+    <div class="script-box"><button class="copy-btn" onclick="copyText(this,'cl2')">Copy</button><div id="cl2">Got it, thank you! I'll send over a quick form to collect your info (logo, photos, colors, etc.) and we're off. Excited to build something great for [Business Name]! Expected completion: [date].</div></div>
+  </div>
+</div>
+
+<!-- ONBOARDING -->
+<div id="page-onboarding" class="page">
+  <div class="page-title">Client <span>Onboarding</span></div>
+  <div class="page-subtitle">Everything to collect and ask before starting any project.</div>
+  <div class="card-grid card-grid-2">
+    <div class="card">
+      <h3 style="margin-bottom:14px;">🗂️ Info to Collect</h3>
+      <ul class="checklist">
+        <li><input type="checkbox" id="oc1"><label for="oc1"> Business name & tagline</label></li>
+        <li><input type="checkbox" id="oc2"><label for="oc2"> Address + hours of operation</label></li>
+        <li><input type="checkbox" id="oc3"><label for="oc3"> Phone number & email</label></li>
+        <li><input type="checkbox" id="oc4"><label for="oc4"> Logo file (PNG, transparent background)</label></li>
+        <li><input type="checkbox" id="oc5"><label for="oc5"> Photos of business, work, or team</label></li>
+        <li><input type="checkbox" id="oc6"><label for="oc6"> Brand colors (hex codes or examples)</label></li>
+        <li><input type="checkbox" id="oc7"><label for="oc7"> List of services / menu / prices</label></li>
+        <li><input type="checkbox" id="oc8"><label for="oc8"> Social media links</label></li>
+        <li><input type="checkbox" id="oc9"><label for="oc9"> Examples of sites they like</label></li>
+        <li><input type="checkbox" id="oc10"><label for="oc10"> Do they already have a domain?</label></li>
+        <li><input type="checkbox" id="oc11"><label for="oc11"> Any specific features they want</label></li>
+        <li><input type="checkbox" id="oc12"><label for="oc12"> 50% deposit received ✅</label></li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3 style="margin-bottom:14px;">❓ Questions for Discovery Call</h3>
+      <ul class="step-list">
+        <li><div class="step-num">Q</div><div class="step-text"><strong>Do you have a website already?</strong><span>If yes — what's wrong with it? If no — why not yet?</span></div></li>
+        <li><div class="step-num">Q</div><div class="step-text"><strong>Who are your customers?</strong><span>Helps you write copy and pick the right tone and design direction.</span></div></li>
+        <li><div class="step-num">Q</div><div class="step-text"><strong>What do you want the site to do?</strong><span>Get calls? Bookings? Show work? Sell products?</span></div></li>
+        <li><div class="step-num">Q</div><div class="step-text"><strong>Any sites you love the look of?</strong><span>Saves tons of back-and-forth on design direction.</span></div></li>
+        <li><div class="step-num">Q</div><div class="step-text"><strong>What's your timeline?</strong><span>Rush = higher price. Set expectations upfront.</span></div></li>
+        <li><div class="step-num">Q</div><div class="step-text"><strong>Open to a monthly retainer?</strong><span>Mention $150/mo for updates, hosting mgmt, backups.</span></div></li>
+      </ul>
+    </div>
+  </div>
+  <div style="margin-top:24px;">
+    <h2>Revision Policy — Tell Every Client Upfront</h2>
+    <div class="card"><div class="info-box" style="margin-bottom:0;">Your quote includes <strong>2 rounds of revisions</strong>. A "round" = one batch of feedback. Additional changes after that are billed at <strong>$75/hour</strong>. Send this in writing (text or email) before starting. Screenshot it. This protects you.</div></div>
+  </div>
+</div>
+
+<!-- ALL TOOLS -->
+<div id="page-tools-master" class="page">
+  <div class="page-title">All <span>Tools</span></div>
+  <div class="page-subtitle">Every tool in your stack — what it costs and what it's for.</div>
+  <div class="section">
+    <h2>🌐 Website Builders</h2>
+    <div class="card" style="overflow-x:auto;"><table class="price-table">
+      <thead><tr><th>Tool</th><th>Best For</th><th>Cost</th><th>Difficulty</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Webflow</strong></td><td>Beautiful custom sites, visual builder — best quality output</td><td>Free → $14/mo (client pays)</td><td><span class="badge badge-yellow">Medium</span></td></tr>
+        <tr><td><strong>GitHub Pages</strong></td><td>Hand-coded HTML/CSS sites, totally free hosting forever</td><td>Free</td><td><span class="badge badge-yellow">Medium</span></td></tr>
+        <tr><td><strong>Framer</strong></td><td>Design-forward, modern sites — great animations</td><td>Free → $15/mo</td><td><span class="badge badge-yellow">Medium</span></td></tr>
+        <tr><td><strong>WordPress.com</strong></td><td>Clients who want to edit their own content easily</td><td>Free → $4/mo</td><td><span class="badge badge-green">Easy</span></td></tr>
+        <tr><td><strong>Squarespace</strong></td><td>Quick restaurant, portfolio, or service sites</td><td>$16/mo (client pays)</td><td><span class="badge badge-green">Easy</span></td></tr>
+      </tbody>
+    </table></div>
+  </div>
+  <div class="section">
+    <h2>🎨 Design Tools</h2>
+    <div class="card" style="overflow-x:auto;"><table class="price-table">
+      <thead><tr><th>Tool</th><th>What You Use It For</th><th>Cost</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Canva</strong></td><td>Logos, page mockups, social graphics, client proposals</td><td>Free (Pro $15/mo optional)</td></tr>
+        <tr><td><strong>Adobe Express</strong></td><td>Quick social graphics and logo edits</td><td>Free tier available</td></tr>
+        <tr><td><strong>Figma</strong></td><td>Detailed wireframes — optional, more advanced</td><td>Free tier available</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+  <div class="section">
+    <h2>🤖 AI Tools</h2>
+    <div class="card" style="overflow-x:auto;"><table class="price-table">
+      <thead><tr><th>Tool</th><th>Use It For</th><th>Cost</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Claude (Anthropic)</strong></td><td>Write copy, fix code, answer questions, generate content</td><td>Free tier / $20/mo Pro</td></tr>
+        <tr><td><strong>ChatGPT</strong></td><td>Write copy, brainstorm ideas, generate content</td><td>Free tier / $20/mo Plus</td></tr>
+        <tr><td><strong>Google Gemini</strong></td><td>Google Docs and Drive integration, content generation</td><td>Free</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+  <div class="section">
+    <h2>🔌 Free Integrations</h2>
+    <div class="card" style="overflow-x:auto;"><table class="price-table">
+      <thead><tr><th>Tool</th><th>What It Does</th><th>Cost</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Calendly</strong></td><td>Booking widget you embed on any site</td><td>Free tier</td></tr>
+        <tr><td><strong>Formspree</strong></td><td>Makes HTML forms email the client — no backend needed</td><td>Free (50/mo)</td></tr>
+        <tr><td><strong>Tawk.to</strong></td><td>Live chat widget managed from phone</td><td>100% Free</td></tr>
+        <tr><td><strong>Google Maps Embed</strong></td><td>Map on the website via iframe — copy/paste</td><td>Free</td></tr>
+        <tr><td><strong>Google Analytics</strong></td><td>See how many people visit the site</td><td>Free</td></tr>
+        <tr><td><strong>Mailchimp</strong></td><td>Email newsletter signup form</td><td>Free up to 500 contacts</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+</div>
+
+<!-- PROFIT TRACKER -->
+<div id="page-profit" class="page">
+  <div class="page-title">Profit <span>Tracker</span></div>
+  <div class="page-subtitle">Know your actual profit after tool costs — and your real hourly rate.</div>
+  <div class="card-grid card-grid-2">
+    <div class="card">
+      <h3 style="margin-bottom:14px;">Monthly Tool Costs</h3>
+      <table class="price-table" style="margin-bottom:14px;">
+        <thead><tr><th>Tool</th><th>Monthly Cost</th></tr></thead>
+        <tbody>
+          <tr><td>Webflow free tier</td><td>$0</td></tr>
+          <tr><td>Canva free tier</td><td>$0</td></tr>
+          <tr><td>GitHub Pages</td><td>$0</td></tr>
+          <tr><td>Claude / ChatGPT free</td><td>$0</td></tr>
+          <tr><td>Formspree free tier</td><td>$0</td></tr>
+          <tr><td>Domain (annualized ~$12/yr)</td><td>~$1/mo</td></tr>
+        </tbody>
+      </table>
+      <div class="info-box" style="margin-bottom:0;"><strong>Your overhead is nearly $0.</strong> Every dollar you charge is almost pure profit. That's the power of this business model.</div>
+    </div>
+    <div class="card">
+      <h3 style="margin-bottom:14px;">Profitability Calculator</h3>
+      <div class="calc-form">
+        <div class="form-group"><label>Projects this month</label><input type="number" id="prof-projects" class="form-input" value="2" oninput="calcProfit()"></div>
+        <div class="form-group"><label>Average project price ($)</label><input type="number" id="prof-avg" class="form-input" value="500" oninput="calcProfit()"></div>
+        <div class="form-group"><label>Monthly tool costs ($)</label><input type="number" id="prof-costs" class="form-input" value="5" oninput="calcProfit()"></div>
+        <div class="form-group"><label>Hours per project</label><input type="number" id="prof-hrs" class="form-input" value="8" oninput="calcProfit()"></div>
+      </div>
+      <div class="roi-result" id="profit-result" style="margin-top:16px;">
+        <div><div class="roi-label">Monthly Revenue</div><div class="roi-main" id="prof-revenue">$1,000</div></div>
+        <div style="height:1px;background:var(--green);opacity:0.3;margin:10px 0;"></div>
+        <div><div class="roi-label">Net Profit</div><div class="roi-main" id="prof-profit">$995</div></div>
+        <div style="height:1px;background:var(--green);opacity:0.3;margin:10px 0;"></div>
+        <div><div class="roi-label">Effective Hourly Rate</div><div class="roi-main" id="prof-hourly">$62/hr</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</main>
+</div>
+
+<script>
+// DATA
+const businesses = [
+  { id:'hvac', icon:'🔧', name:'HVAC', range:'$300–$700', complexity:'medium', badge:'badge-yellow', desc:'Heating, cooling, and ventilation companies. Leads and phone calls are everything — not e-commerce.', needs:['Service list page','Emergency contact button (click-to-call)','Google Maps + service area','Quote request form','Before/after photo gallery','Service area map'], tools:[{icon:'🌐',name:'Webflow / GitHub Pages',use:'Build the main site',cost:'Free'},{icon:'📬',name:'Formspree',use:'Quote request form → emails the owner instantly',cost:'Free'},{icon:'🗺️',name:'Google Maps Embed',use:'Show service area on the site',cost:'Free'},{icon:'🤖',name:'Claude / ChatGPT',use:'Write service descriptions and FAQ answers',cost:'Free tier'},{icon:'🎨',name:'Canva',use:'Logo, hero banner, service icons',cost:'Free'}], pricing:[{pkg:'Starter',price:'$300',desc:'5 pages, contact form, Google Maps, mobile-ready',time:'4–6 hrs'},{pkg:'Standard',price:'$500',desc:'+ Quote form, gallery, service area map, basic SEO',time:'8–12 hrs'},{pkg:'Premium',price:'$700',desc:'+ Blog, live chat, Google Analytics, multiple locations',time:'14–18 hrs'}], gotchas:'HVAC clients want a "Schedule Now" button that calls them. Make it a tel: link, not a form. Too many steps = lost leads.', pitch:'When someone\'s AC breaks in summer, they Google it immediately. You want to be the first result they see.' },
+  { id:'salon', icon:'💇', name:'Hair Salon', range:'$350–$800', complexity:'medium', badge:'badge-yellow', desc:'Salons need bookings more than anything. Instagram-style photo galleries are a must.', needs:['Online booking widget','Stylist profiles','Photo gallery','Services & pricing menu','Instagram feed embed','Gift card info'], tools:[{icon:'📅',name:'Calendly',use:'Embed booking widget — syncs with Google Calendar for free',cost:'Free'},{icon:'🌐',name:'Webflow',use:'Build the full site with a visual builder',cost:'Free tier'},{icon:'📸',name:'Canva',use:'Gallery layout, pricing menu design, social posts',cost:'Free'},{icon:'🤖',name:'Claude',use:'Write stylist bios and service descriptions',cost:'Free'}], pricing:[{pkg:'Starter',price:'$350',desc:'5 pages, contact form, basic gallery, hours & location',time:'5–7 hrs'},{pkg:'Standard',price:'$600',desc:'+ Calendly booking, stylist profiles, pricing page',time:'9–13 hrs'},{pkg:'Premium',price:'$800',desc:'+ Instagram feed, gift cards page, full SEO',time:'14–18 hrs'}], gotchas:'Clients will want to update their gallery constantly. Either teach them, or sell a $150/mo retainer for ongoing updates.', pitch:'Your portfolio is everything in this industry. A beautiful website with real photos turns a visitor into a booked appointment.' },
+  { id:'barber', icon:'✂️', name:'Barber Shop', range:'$300–$650', complexity:'easy', badge:'badge-green', desc:'Similar to salons but community-focused. Strong brand vibe is key. Booking is the #1 feature.', needs:['Booking system','Barber profiles','Services & pricing','Location + hours','Gallery','Walk-in vs appointment info'], tools:[{icon:'📅',name:'Calendly / Square Appointments',use:'Free booking widget that embeds anywhere',cost:'Free'},{icon:'🌐',name:'Webflow',use:'Build a sharp, branded site',cost:'Free'},{icon:'🎨',name:'Canva',use:'Logo, barber cards, vibe graphics',cost:'Free'},{icon:'🤖',name:'ChatGPT',use:'Write taglines and barber bios',cost:'Free'}], pricing:[{pkg:'Starter',price:'$300',desc:'4 pages, pricing, hours, location',time:'3–5 hrs'},{pkg:'Standard',price:'$500',desc:'+ Booking, barber profiles, gallery',time:'7–10 hrs'},{pkg:'Premium',price:'$650',desc:'+ Brand identity, merch page, loyalty info',time:'11–14 hrs'}], gotchas:'Many barbers already use Instagram as their main presence. Frame your pitch as "what happens when someone Googles you and Instagram is the only result."', pitch:'People pick a barber based on vibe and trust. A clean website builds that trust before they even walk in the door.' },
+  { id:'cleaning', icon:'🧹', name:'Cleaning Business', range:'$300–$600', complexity:'easy', badge:'badge-green', desc:'Lead generation is the #1 priority. These clients want quote forms and phone calls — simple and effective.', needs:['Quote request form','Service list (residential/commercial)','Before/after photos','Trust signals (reviews, years in business)','Coverage area','Pricing guide'], tools:[{icon:'📬',name:'Formspree',use:'Quote request form → instant email to owner',cost:'Free'},{icon:'🌐',name:'GitHub Pages',use:'Simple, fast, free hosting for lean sites',cost:'Free'},{icon:'🎨',name:'Canva',use:'Logo, trust badges, before/after collages',cost:'Free'},{icon:'🤖',name:'Claude',use:'Write persuasive "Why Us" copy and testimonial format',cost:'Free'}], pricing:[{pkg:'Starter',price:'$300',desc:'4 pages, quote form, service list, coverage area',time:'4–6 hrs'},{pkg:'Standard',price:'$500',desc:'+ Before/after gallery, pricing guide, Google reviews embed',time:'8–11 hrs'},{pkg:'Premium',price:'$600',desc:'+ Live chat, Google Analytics, blog posts for SEO',time:'12–15 hrs'}], gotchas:'Make the quote form dead simple — name, phone, type of cleaning, square footage. Too many fields and they leave.', pitch:'When someone needs a cleaner, they Google it. The business with a real website beats one with just a Facebook page every time.' },
+  { id:'mechanic', icon:'🚗', name:'Mechanic Shop', range:'$300–$700', complexity:'medium', badge:'badge-yellow', desc:'Trust is everything. Reviews, certifications, and clear services win customers over the competition.', needs:['Services list with prices','Appointment scheduling','Location + hours','Trust signals (ASE certified, etc.)','Reviews section','Emergency contact'], tools:[{icon:'📅',name:'Calendly',use:'Appointment booking for service slots',cost:'Free'},{icon:'🌐',name:'Webflow',use:'Build a trustworthy, clean site',cost:'Free'},{icon:'🎨',name:'Canva',use:'Logo, service cards, trust badge graphics',cost:'Free'},{icon:'🤖',name:'Claude',use:'Write service descriptions in plain English (not mechanic jargon)',cost:'Free'}], pricing:[{pkg:'Starter',price:'$300',desc:'5 pages, services, hours, contact form',time:'4–6 hrs'},{pkg:'Standard',price:'$500',desc:'+ Appointment booking, reviews section, certifications page',time:'8–12 hrs'},{pkg:'Premium',price:'$700',desc:'+ Blog (car tips = SEO), live chat, Google Analytics',time:'14–18 hrs'}], gotchas:'Mechanics often have huge service lists. Group them into categories (Engine, Brakes, AC, Tires) or it looks overwhelming.', pitch:'People are trusting you with a $20,000+ vehicle. A professional website says you take your work as seriously as they take their car.' },
+  { id:'restaurant', icon:'🍽️', name:'Restaurant / Food', range:'$400–$1,100', complexity:'complex', badge:'badge-red', desc:'Restaurants need menus, hours, reservations, and sometimes online ordering. Most complex niche.', needs:['Digital menu (PDF or built-in)','Online reservations','Location + hours','Food photo gallery','Online ordering (optional)','Events/specials page'], tools:[{icon:'📅',name:'OpenTable / Resy (free embed)',use:'Reservation widget that embeds in any site',cost:'Free'},{icon:'🌐',name:'Webflow / Squarespace',use:'Build site with visual menu layout',cost:'Free–$16/mo'},{icon:'🎨',name:'Canva',use:'Menu design, food photo edits, promo banners',cost:'Free'},{icon:'🛒',name:'Ecwid / Shopify Lite',use:'Add online ordering if they want it',cost:'Free–$9/mo'}], pricing:[{pkg:'Starter',price:'$400',desc:'5 pages, menu PDF, hours, location, reservation link',time:'5–8 hrs'},{pkg:'Standard',price:'$750',desc:'+ Built-in menu, gallery, events page, Google integration',time:'10–14 hrs'},{pkg:'Premium',price:'$1,100',desc:'+ Online ordering, loyalty signup, SEO, full branding',time:'18–25 hrs'}], gotchas:'Menus change often — build in a way the client can update it, or lock in a monthly retainer. Online ordering integrations are complex. Charge accordingly.', pitch:'Over 90% of diners look at a restaurant\'s website before deciding to go. If yours looks bad or doesn\'t have a menu, they\'re eating somewhere else.' },
+  { id:'nails', icon:'💅', name:'Nail Salon', range:'$300–$650', complexity:'easy', badge:'badge-green', desc:'Visual and aesthetic-driven. Booking and gallery are the two most important features.', needs:['Online booking','Services & pricing menu','Gel/acrylic/nail art gallery','Nail tech profiles','Policies (no-show, cancellation)'], tools:[{icon:'📅',name:'Vagaro / Booksy (free embed)',use:'Booking systems popular in the nail industry',cost:'Free'},{icon:'🌐',name:'Webflow',use:'Build a beautiful, aesthetic site',cost:'Free'},{icon:'🎨',name:'Canva',use:'Aesthetic gallery layouts, price menus, nail art showcase',cost:'Free'}], pricing:[{pkg:'Starter',price:'$300',desc:'4 pages, pricing, gallery, contact',time:'3–5 hrs'},{pkg:'Standard',price:'$500',desc:'+ Booking widget, nail tech profiles, policies page',time:'7–10 hrs'},{pkg:'Premium',price:'$650',desc:'+ Full brand design, Instagram integration, newsletter signup',time:'11–14 hrs'}], gotchas:'Nail salon owners often want very specific vibes (pink, glam, minimalist, etc.). Get clear on aesthetics first with a Canva mockup before building anything.', pitch:'Clients choose a nail salon based on their feed and their website. Make it as beautiful as the work you do.' },
+  { id:'landscaping', icon:'🌿', name:'Landscaping', range:'$300–$650', complexity:'easy', badge:'badge-green', desc:'Seasonal business. Lead gen and portfolio of past work are the most valuable pages to build.', needs:['Project gallery','Services list','Quote request form','Service area','Seasonal specials','Contact + click-to-call'], tools:[{icon:'📬',name:'Formspree',use:'Quote request form — the key lead driver',cost:'Free'},{icon:'🌐',name:'GitHub Pages / Webflow',use:'Clean, fast site with gallery',cost:'Free'},{icon:'🎨',name:'Canva',use:'Before/after collages, seasonal banners',cost:'Free'},{icon:'🤖',name:'Claude',use:'Write seasonal promo content and service descriptions',cost:'Free'}], pricing:[{pkg:'Starter',price:'$300',desc:'4 pages, quote form, services, gallery',time:'4–6 hrs'},{pkg:'Standard',price:'$500',desc:'+ Service area map, seasonal promotions, reviews section',time:'8–11 hrs'},{pkg:'Premium',price:'$650',desc:'+ SEO, blog (lawn care tips attract Google traffic), Analytics',time:'12–15 hrs'}], gotchas:'Landscaping clients go quiet in winter. Pitch an annual contract or retainer that includes seasonal content updates to keep revenue steady year-round.', pitch:'Homeowners search for landscapers online when they\'re ready to spend. Your before/after photos close the deal before you even pick up the phone.' },
+  { id:'trainer', icon:'💪', name:'Personal Trainer', range:'$300–$700', complexity:'medium', badge:'badge-yellow', desc:'Credibility and booking are everything. Transformation photos and client testimonials are gold.', needs:['Session booking','Training packages & pricing','Transformation gallery','About + credentials page','Free consult form','Blog (optional SEO)'], tools:[{icon:'📅',name:'Calendly',use:'Book sessions and free consult calls',cost:'Free'},{icon:'🌐',name:'Webflow',use:'Build a motivating, energetic site',cost:'Free'},{icon:'🎨',name:'Canva',use:'Package graphics, transformation photo layouts',cost:'Free'},{icon:'🤖',name:'Claude',use:'Write package descriptions and fitness blog posts',cost:'Free'}], pricing:[{pkg:'Starter',price:'$300',desc:'4 pages, about, packages, booking link',time:'4–6 hrs'},{pkg:'Standard',price:'$500',desc:'+ Transformation gallery, testimonials, consultation form',time:'8–11 hrs'},{pkg:'Premium',price:'$700',desc:'+ Blog, newsletter signup, full brand package',time:'12–16 hrs'}], gotchas:'Trainers are their own brand. Good photos of them are critical — bad headshots sink an otherwise great site. Offer to help source or edit photos.', pitch:'People want to see your results before they trust you with their body. A great website with real transformations does the selling before you even meet.' },
+];
+
+function renderBizGrids() {
+  ['biz-grid-home','biz-grid-main'].forEach(id => {
+    const grid = document.getElementById(id);
+    if (!grid) return;
+    grid.innerHTML = businesses.map(b => `<div class="biz-card" onclick="openBiz('${b.id}')"><div class="biz-icon">${b.icon}</div><div class="biz-name">${b.name}</div><div class="biz-range">${b.range}</div><div class="biz-complexity" style="margin-top:8px;"><span class="badge ${b.badge}">${b.complexity[0].toUpperCase()+b.complexity.slice(1)}</span></div></div>`).join('');
+  });
+}
+
+function openBiz(id) {
+  const b = businesses.find(x => x.id === id);
+  if (!b) return;
+  document.getElementById('biz-detail-content').innerHTML = `
+    <div class="biz-header">
+      <div class="biz-header-icon">${b.icon}</div>
+      <div class="biz-header-info"><h1>${b.name} <span class="badge ${b.badge}" style="font-size:14px;vertical-align:middle;margin-left:6px;">${b.complexity[0].toUpperCase()+b.complexity.slice(1)}</span></h1><p>${b.desc}</p></div>
+    </div>
+    <div class="tab-bar">
+      <button class="tab-btn active" onclick="switchTab('bd','needs',this)">What They Need</button>
+      <button class="tab-btn" onclick="switchTab('bd','btools',this)">Best Tools</button>
+      <button class="tab-btn" onclick="switchTab('bd','bpricing',this)">Pricing</button>
+      <button class="tab-btn" onclick="switchTab('bd','bpitch',this)">Pitch Script</button>
+    </div>
+    <div id="bd-needs">
+      <div class="card"><ul class="step-list">${b.needs.map((n,i)=>`<li><div class="step-num">${i+1}</div><div class="step-text">${n}</div></li>`).join('')}</ul></div>
+      <div class="warn-box" style="margin-top:14px;"><strong>⚠️ Watch Out:</strong> ${b.gotchas}</div>
+    </div>
+    <div id="bd-btools" style="display:none;">${b.tools.map(t=>`<div class="tool-card"><div class="tool-icon">${t.icon}</div><div><div class="tool-name">${t.name}</div><div class="tool-use">${t.use}</div><div class="tool-cost">💚 ${t.cost}</div></div></div>`).join('')}</div>
+    <div id="bd-bpricing" style="display:none;"><div class="card" style="overflow-x:auto;"><table class="price-table"><thead><tr><th>Package</th><th>Price</th><th>Includes</th><th>Time</th></tr></thead><tbody>${b.pricing.map(p=>`<tr><td><strong>${p.pkg}</strong></td><td style="color:var(--orange);font-weight:700;">${p.price}</td><td style="font-size:13px;">${p.desc}</td><td>${p.time}</td></tr>`).join('')}</tbody></table></div><div class="info-box" style="margin-top:14px;">Monthly retainer: <strong>$150/mo</strong> — updates, backups, small changes, hosting management.</div></div>
+    <div id="bd-bpitch" style="display:none;"><h3 style="margin-bottom:10px;">Opening Pitch for ${b.name} Clients</h3><div class="script-box"><button class="copy-btn" onclick="copyText(this,'bpitch-${b.id}')">Copy</button><div id="bpitch-${b.id}">${b.pitch}</div></div></div>
+  `;
+  nav('biz-detail');
+}
+
+// NAV
+function nav(page) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  const el = document.getElementById('page-' + page);
+  if (el) el.classList.add('active');
+  const navMap = { home:'home', businesses:'businesses', 'biz-detail':'businesses', 'pricing-calc':'pricing-calc', scenario:'scenario', invoice:'invoice', roi:'roi', workflow:'workflow', scripts:'scripts', onboarding:'onboarding', 'tools-master':'tools-master', profit:'profit' };
+  const navTarget = navMap[page];
+  if (navTarget) {
+    document.querySelectorAll('.nav-item').forEach(n => {
+      if (n.getAttribute('onclick') && n.getAttribute('onclick').includes(`'${navTarget}'`)) n.classList.add('active');
+    });
+  }
+  window.scrollTo(0, 0);
+}
+
+// TABS
+function switchTab(prefix, id, btn) {
+  const parent = btn.closest('.tab-bar');
+  parent.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  const allIds = Array.from(parent.querySelectorAll('.tab-btn')).map(b => {
+    const m = b.getAttribute('onclick') && b.getAttribute('onclick').match(/'([^']+)'\s*,\s*this/);
+    return m ? m[1] : null;
+  }).filter(Boolean);
+  allIds.forEach(tid => { const el = document.getElementById(prefix+'-'+tid); if(el) el.style.display='none'; });
+  const target = document.getElementById(prefix+'-'+id);
+  if (target) target.style.display = 'block';
+}
+
+// THEME
+function toggleTheme() {
+  const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+  document.documentElement.setAttribute('data-theme', isDark ? 'light' : 'dark');
+  document.querySelector('.theme-toggle').textContent = isDark ? '🌙 Dark Mode' : '☀️ Light Mode';
+}
+
+// PRICING CALC
+function calcUpdate() {
+  const pkg = parseInt(document.getElementById('calc-package').value) || 300;
+  const timeline = parseFloat(document.getElementById('calc-timeline').value) || 1;
+  let addons = 0;
+  document.querySelectorAll('#page-pricing-calc .checkbox-group input:checked').forEach(cb => addons += parseInt(cb.value)||0);
+  const subtotal = pkg + addons;
+  const total = Math.round(subtotal * timeline);
+  const rush = timeline > 1 ? `Rush fee: +${Math.round((timeline-1)*100)}% = +$${Math.round(subtotal*(timeline-1))}` : 'Rush fee: None';
+  const hours = pkg === 300 ? '4–6' : pkg === 600 ? '8–12' : '14–20';
+  document.getElementById('calc-price').textContent = '$' + total.toLocaleString();
+  document.getElementById('calc-time').textContent = '⏱ ~' + hours + ' hours';
+  document.getElementById('calc-breakdown').innerHTML = `Base: $${pkg}<br>Add-ons: $${addons}<br>${rush}`;
+}
+
+function copyQuote() {
+  const price = document.getElementById('calc-price').textContent;
+  const time = document.getElementById('calc-time').textContent;
+  const breakdown = document.getElementById('calc-breakdown').innerText;
+  navigator.clipboard.writeText(`KP Digital — Website Quote\n${price}\n${time}\n${breakdown}`).then(() => {
+    event.target.textContent = '✅ Copied!';
+    setTimeout(() => { event.target.textContent = '📋 Copy Quote'; }, 2000);
+  });
+}
+
+// SCENARIO
+const scState = { biz:null, pkg:null, pkgPrice:0, extras:{}, timeline:1, timelineLabel:'Standard' };
+
+function scSelect(type, btn, label, price) {
+  btn.parentElement.querySelectorAll('.opt-btn').forEach(b => b.classList.remove('selected'));
+  btn.classList.add('selected');
+  scState[type] = label;
+  scState[type+'Price'] = price;
+}
+
+function scSelectTime(btn, label, val) {
+  btn.parentElement.querySelectorAll('.opt-btn').forEach(b => b.classList.remove('selected'));
+  btn.classList.add('selected');
+  scState.timeline = val;
+  scState.timelineLabel = label;
+}
+
+function scToggle(btn, label, price) {
+  btn.classList.toggle('selected');
+  if (btn.classList.contains('selected')) scState.extras[label] = price;
+  else delete scState.extras[label];
+}
+
+function buildScenario() {
+  if (!scState.biz || !scState.pkg) { alert('Please select a business type and a package first.'); return; }
+  const extrasTotal = Object.values(scState.extras).reduce((a,b)=>a+b,0);
+  const subtotal = scState.pkgPrice + extrasTotal;
+  const total = Math.round(subtotal * scState.timeline);
+  const rushFee = scState.timeline > 1 ? Math.round(subtotal*(scState.timeline-1)) : 0;
+  const extrasStr = Object.entries(scState.extras).map(([k,v])=>`${k}: +$${v}`).join('<br>') || 'None';
+  const hours = scState.pkgPrice === 300 ? '4–7' : scState.pkgPrice === 600 ? '9–13' : '16–22';
+  document.getElementById('scenario-result').innerHTML = `
+    <h3 style="margin-bottom:16px;">📋 Project Breakdown</h3>
+    <div class="scenario-row"><span class="row-label">Business Type</span><span class="row-value">${scState.biz}</span></div>
+    <div class="scenario-row"><span class="row-label">Package</span><span class="row-value">${scState.pkg} — $${scState.pkgPrice}</span></div>
+    <div class="scenario-row"><span class="row-label">Add-Ons</span><span class="row-value" style="font-size:13px;">${extrasStr}</span></div>
+    <div class="scenario-row"><span class="row-label">Add-Ons Total</span><span class="row-value">+$${extrasTotal}</span></div>
+    <div class="scenario-row"><span class="row-label">Timeline</span><span class="row-value">${scState.timelineLabel}</span></div>
+    ${rushFee > 0 ? `<div class="scenario-row"><span class="row-label">Rush Fee</span><span class="row-value" style="color:var(--red);">+$${rushFee}</span></div>` : ''}
+    <div class="scenario-row"><span class="row-label">Estimated Time</span><span class="row-value">~${hours} hours</span></div>
+    <div class="scenario-total"><span class="total-label">Your Quote</span><span class="total-value">$${total.toLocaleString()}</span></div>
+    <button class="btn-outline" style="margin-top:14px;width:100%;" onclick="navigator.clipboard.writeText('KP Digital Quote\\nBusiness: ${scState.biz}\\nPackage: ${scState.pkg}\\nTotal: $${total}')">📋 Copy Quote</button>
+  `;
+}
+
+function resetScenario() {
+  Object.assign(scState, { biz:null, pkg:null, pkgPrice:0, extras:{}, timeline:1, timelineLabel:'Standard' });
+  document.querySelectorAll('.opt-btn').forEach(b => b.classList.remove('selected'));
+  document.getElementById('scenario-result').innerHTML = `<div style="text-align:center;padding:40px 0;color:var(--gray);"><div style="font-size:36px;margin-bottom:10px;">⚡</div><div style="font-weight:700;font-size:15px;">Select options on the left<br>then click Build Scenario</div></div>`;
+}
+
+// INVOICE
+function buildInvoice() {
+  document.getElementById('inv-display-client').textContent = document.getElementById('inv-client').value || '—';
+  document.getElementById('inv-display-email').textContent = document.getElementById('inv-email').value || '—';
+  document.getElementById('inv-display-date').textContent = document.getElementById('inv-date').value || '—';
+  document.getElementById('inv-display-due').textContent = document.getElementById('inv-due').value || '—';
+  const descs = document.querySelectorAll('.inv-desc');
+  const amts = document.querySelectorAll('.inv-amt');
+  let total = 0, rows = '';
+  descs.forEach((d,i) => {
+    const amt = parseFloat(amts[i].value) || 0;
+    if (d.value || amt > 0) { total += amt; rows += `<div class="invoice-row"><span>${d.value||'Item'}</span><span>$${amt.toFixed(2)}</span></div>`; }
+  });
+  document.getElementById('inv-display-rows').innerHTML = rows || '<div class="invoice-row"><span style="color:var(--gray);">Add line items above...</span><span>—</span></div>';
+  document.getElementById('inv-display-total').textContent = '$' + total.toFixed(2);
+}
+
+function addInvItem() {
+  const div = document.createElement('div');
+  div.className = 'form-group';
+  div.style.cssText = 'margin-bottom:10px;display:grid;grid-template-columns:1fr 90px;gap:8px;align-items:end;';
+  div.innerHTML = '<div><label>Description</label><input type="text" class="inv-desc form-input" placeholder="Additional service" oninput="buildInvoice()"></div><div><label>$ Amount</label><input type="number" class="inv-amt form-input" placeholder="0" oninput="buildInvoice()"></div>';
+  document.getElementById('inv-items').appendChild(div);
+}
+
+// ROI
+function calcROI() {
+  const val = parseFloat(document.getElementById('roi-val').value)||0;
+  const cust = parseFloat(document.getElementById('roi-cust').value)||0;
+  const cost = parseFloat(document.getElementById('roi-cost').value)||0;
+  const monthly = val * cust;
+  const payback = monthly > 0 ? Math.ceil(cost/monthly) : '∞';
+  const annual = (monthly*12) - cost;
+  document.getElementById('roi-monthly').textContent = '$' + monthly.toLocaleString();
+  document.getElementById('roi-payback').textContent = typeof payback==='number' ? payback + (payback===1?' month':' months') : '∞';
+  document.getElementById('roi-annual').textContent = '$' + annual.toLocaleString();
+  ['roi-val-out','roi-cust-out','roi-monthly-out'].forEach((id,i)=>{ const el=document.getElementById(id); if(el) el.textContent=[val,cust,monthly.toLocaleString()][i]; });
+  const pb=document.getElementById('roi-pb-out'); if(pb) pb.textContent=typeof payback==='number'?payback+' month'+(payback===1?'':'s'):'∞';
+}
+
+// PROFIT
+function calcProfit() {
+  const projects = parseFloat(document.getElementById('prof-projects').value)||0;
+  const avg = parseFloat(document.getElementById('prof-avg').value)||0;
+  const costs = parseFloat(document.getElementById('prof-costs').value)||0;
+  const hrs = parseFloat(document.getElementById('prof-hrs').value)||1;
+  const revenue = projects * avg;
+  const profit = revenue - costs;
+  const hourly = (profit / (projects * hrs)).toFixed(0);
+  document.getElementById('prof-revenue').textContent = '$' + revenue.toLocaleString();
+  document.getElementById('prof-profit').textContent = '$' + profit.toLocaleString();
+  document.getElementById('prof-hourly').textContent = '$' + hourly + '/hr';
+}
+
+// COPY TEXT
+function copyText(btn, id) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  navigator.clipboard.writeText(el.innerText).then(() => {
+    btn.textContent = '✅ Copied!';
+    btn.classList.add('copied');
+    setTimeout(() => { btn.textContent = 'Copy'; btn.classList.remove('copied'); }, 2000);
+  });
+}
+
+// INIT
+renderBizGrids();
+calcUpdate();
+calcROI();
+calcProfit();
+const today = new Date();
+document.getElementById('inv-date').value = today.toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'});
+const due = new Date(today); due.setDate(due.getDate()+14);
+document.getElementById('inv-due').value = due.toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'});
+buildInvoice();
+</script>
+</body>
+</html>
